@@ -364,7 +364,9 @@ order by tablename;
 
 ## 11. Moving existing data to a new project (optional)
 
-The CSV export in the app is for reading results, not for re-importing. To move the raw data:
+**Easiest: the restore file.** The backup taken on 1 Dec 2026 was converted into `session-polls-restore-data.sql` (kept outside GitHub with the CSV backup, because it contains participants' responses). In the new project: run `schema.sql`, create the host user, open the restore file, put that user's email on the line marked `>>>`, then paste the whole file into the SQL Editor and **Run**. It restores all partners, programs, sessions (with their original join codes), polls and responses, and ends with a count check.
+
+**Manual alternative (CSV import).** The CSV export in the app is for reading results, not for re-importing. To move the raw data:
 
 1. In the **old** project: Table Editor → each table → **Export → CSV**, for `partners`, `programs`, `sessions`, `polls`, `votes`.
 2. In the **new** project: run `schema.sql` and create the host user (section 9). Note the new user's ID (Authentication → Users).
